@@ -102,7 +102,14 @@ function Write-CimPropertyValue
         }
         else
         {
-            $property.PropertyType.FullName -notin $script:standardCimTypes.DotNetType -and $property.PropertyType.BaseType -ne [System.Enum]
+            # A nullable value type, such as [System.Nullable[System.Boolean]], is the standard type that it wraps.
+            $propertyType = [System.Nullable]::GetUnderlyingType($property.PropertyType)
+            if ($null -eq $propertyType)
+            {
+                $propertyType = $property.PropertyType
+            }
+
+            $propertyType.FullName -notin $script:standardCimTypes.DotNetType -and $propertyType.BaseType -ne [System.Enum]
         }
 
         $pathValue = Get-PropertiesData -Path ($Path + $property.Name)

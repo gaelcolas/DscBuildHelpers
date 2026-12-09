@@ -1,0 +1,11 @@
+Key: 2k3
+Object1:
+  String1: 23Object1String1
+  Bool1: true
+  NullableBool1: true
+  NullableInt1: 5
+Object1Group:
+  - String1: 23Object1Group1Item1String1
+    Bool1: true
+    NullableBool1: false
+    NullableInt1: 7
