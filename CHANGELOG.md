@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed 'Get-CimType' used '$ResourceName' from the caller's scope instead of
+  its '$DscResourceName' parameter to look up the CIM type (issue #30).
 - Fixed null reference check for array type in 'Get-DscResourceProperty' function.
   An error was thrown that the property 'IsArray' could not be found.
 - Fixed a bug in 'Initialize-DscResourceMetaInfo' when importing for example

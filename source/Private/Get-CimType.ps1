@@ -39,7 +39,7 @@ function Get-CimType
         $PropertyName
     )
 
-    $cimType = $allDscResourcePropertiesTable."$ResourceName-$PropertyName"
+    $cimType = $allDscResourcePropertiesTable."$DscResourceName-$PropertyName"
 
     if ($null -eq $cimType)
     {
