@@ -50,6 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed '$requiredModulesPath' not being visible inside Pester's scope on PS5. In
   PS5, InvokeBuild script-scope variables are not resolved across module session
   state boundaries into Pester's scope.
+- Fixed 'Write-CimPropertyValue' writing an empty block for nullable properties
+  (for example '[Nullable[bool]]') of embedded class-based types. The nullable
+  type is now unwrapped before checking for a standard CIM type (issue #28).
 
 ## [0.2.3] - 2024-11-09
 

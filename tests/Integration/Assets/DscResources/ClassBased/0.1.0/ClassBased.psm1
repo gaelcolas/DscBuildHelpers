@@ -141,6 +141,12 @@ class CustomObject1
     [DscProperty()]
     [bool]$Bool1
 
+    [DscProperty()]
+    [Nullable[bool]]$NullableBool1
+
+    [DscProperty()]
+    [Nullable[int]]$NullableInt1
+
     CustomObject1()
     {
     }
